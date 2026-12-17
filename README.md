@@ -103,3 +103,7 @@ The tests run against a fake robot; no hardware needed.
 Early. Tested on one XV-21 (firmware 3.4) from Linux and Windows. Body
 dimensions and turn calibration are from that robot; measure your own.
 Not done yet: stall checks during turns, overhang detection, mapping.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
