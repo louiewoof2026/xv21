@@ -15,6 +15,14 @@ actually does, measured on hardware. The short version:
 - Every reply ends with Ctrl-Z. Read to it and a command takes 20 ms, not 600.
 - The LIDAR replays a stale scan after spin-up. Don't trust the first 5 seconds.
 
+<p align="center">
+  <img src="docs/images/lidar-scan.png" width="480" alt="One 360-degree LIDAR scan drawn as a radar: green dots are returns, faint rays are directions that returned nothing">
+</p>
+
+One revolution of the turret: green dots are returns, the faint rays are
+directions that returned nothing. Most of a normal room is silence, and
+silence is not free space.
+
 ## Safety first
 
 **In TestMode the robot does not protect itself.** No drop sensors, no
@@ -26,6 +34,20 @@ stops the turret and leaves TestMode, even after an error.
 
 Do not flash firmware. See PROTOCOL.md on the bootloader before deciding a
 robot is bricked.
+
+## Seeing what the LIDAR misses
+
+The LIDAR is a single slice about 10 cm off the floor, so low things slip
+under it. The optional camera check (`xv21.vision`) learns the colours of
+your floors and flags anything in the robot's path that doesn't match:
+
+<p align="center">
+  <img src="docs/images/camera-stop.jpg" width="560" alt="Camera frame with red boxes over stand legs and a floor cable that the LIDAR beam passed over">
+</p>
+
+Red boxes are non-floor patches in the robot's corridor. Here they caught
+the legs of a stand and a cable on the floor, 285 mm from the bumper; the
+LIDAR saw neither.
 
 ## Install
 
