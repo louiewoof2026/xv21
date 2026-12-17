@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xv21"
+version = "0.1.0"
+description = "Drive a Neato XV-series robot vacuum over USB serial: sensors, LIDAR, wheels, with safety built in"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pyserial>=3.5"]
+
+[project.optional-dependencies]
+vision = ["numpy", "Pillow"]
+test = ["pytest", "numpy", "Pillow"]
+
+[project.scripts]
+xv21 = "xv21.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
